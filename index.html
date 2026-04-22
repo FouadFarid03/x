@@ -1,0 +1,886 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MomÃ©nte â€” Custom Seiko Mod Configurator</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--cream:#FAF8F4;--warm:#F5F2EC;--gold:#C9A84C;--charcoal:#1C1C1E;--mid:#5A5A5A;--muted:#888;--border:rgba(0,0,0,0.09);--border-md:rgba(0,0,0,0.15);--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--green:#2E7D32;--red:#C62828;}
+body,html{margin:0;padding:0;background:var(--cream);font-family:var(--sans);color:var(--charcoal);}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:58px;background:rgba(250,248,244,0.97);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px);}
+.logo-img{height:36px;width:auto;cursor:pointer;}
+.nav-links{display:flex;gap:14px;align-items:center;}
+.nl{font-size:11px;letter-spacing:0.07em;color:var(--mid);text-transform:uppercase;background:none;border:none;cursor:pointer;font-family:var(--sans);transition:color 0.2s;}
+.nl:hover{color:var(--charcoal);}
+.nl-cta{background:var(--charcoal)!important;color:#FAF8F4!important;padding:8px 16px;border-radius:9px;font-size:10px!important;font-weight:500!important;}
+.cart-btn{position:relative;background:none;border:1.5px solid var(--border-md);border-radius:9px;padding:7px 14px;cursor:pointer;font-family:var(--sans);font-size:11px;color:var(--mid);display:flex;align-items:center;gap:6px;transition:all 0.2s;}
+.cart-btn:hover{border-color:var(--gold);color:var(--charcoal);}
+.cart-badge{position:absolute;top:-7px;right:-7px;background:var(--charcoal);color:#FAF8F4;font-size:9px;font-weight:500;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(0.6);transition:all 0.2s;}
+.cart-badge.show{opacity:1;transform:scale(1);}
+.sec{display:none;}.sec.active{display:block;}
+.hero{padding:52px 28px 44px;background:linear-gradient(155deg,var(--cream) 55%,#EDE9E0 100%);}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;max-width:840px;margin:0 auto;}
+.eyebrow{font-size:10px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.h1{font-family:var(--serif);font-size:42px;font-weight:300;line-height:1.08;margin-bottom:16px;}
+.h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{font-size:13px;font-weight:300;line-height:1.8;color:var(--mid);margin-bottom:24px;}
+.btn-p{background:var(--charcoal);color:#FAF8F4;padding:12px 22px;border-radius:9px;font-size:12px;font-weight:500;border:none;cursor:pointer;font-family:var(--sans);margin-right:10px;transition:background 0.2s;}
+.btn-p:hover{background:#333;}
+.btn-s{background:transparent;color:var(--charcoal);padding:12px 22px;border-radius:9px;font-size:12px;font-weight:500;border:1.5px solid var(--border-md);cursor:pointer;font-family:var(--sans);transition:border-color 0.2s;}
+.btn-s:hover{border-color:var(--gold);}
+.badges{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;}
+.badge{font-size:10px;color:var(--muted);background:rgba(0,0,0,0.05);padding:5px 11px;border-radius:18px;text-transform:uppercase;}
+.about{padding:52px 28px;background:var(--charcoal);color:#FAF8F4;}
+.about-inner,.config-inner,.checkout-inner,.account-inner,.ar-inner,.footer-inner{max-width:840px;margin:0 auto;}
+.sec-h2{font-family:var(--serif);font-size:34px;font-weight:300;line-height:1.12;margin-bottom:14px;}
+.sec-h2 em{font-style:italic;}
+.about-lead{font-size:13px;font-weight:300;line-height:1.8;color:rgba(250,248,244,0.6);max-width:480px;margin-bottom:32px;}
+.acards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.acard{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:18px;}
+.acard h3{font-family:var(--serif);font-size:17px;font-weight:400;margin-bottom:6px;}
+.acard p{font-size:12px;font-weight:300;line-height:1.65;color:rgba(250,248,244,0.5);}
+.config{padding:52px 28px;background:var(--warm);}
+.config-hdr{text-align:center;margin-bottom:32px;}
+.config-hdr .sec-h2{font-size:30px;}
+.config-hdr p{font-size:13px;color:var(--mid);font-weight:300;margin-top:6px;}
+.config-grid{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start;}
+.opts{display:flex;flex-direction:column;gap:18px;}
+.opt-lbl{font-size:10px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+.thumb-grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}
+.thumb-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.part-thumb{position:relative;cursor:pointer;border-radius:9px;overflow:hidden;aspect-ratio:1;border:2.5px solid transparent;transition:all 0.15s;background:#000;}
+.part-thumb:hover{transform:scale(1.04);border-color:var(--gold);}
+.part-thumb.on{border-color:var(--charcoal);box-shadow:0 0 0 2px var(--charcoal);}
+.part-thumb img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;height:100%;object-fit:contain;}
+.part-name{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.72);color:#fff;font-size:7px;text-align:center;padding:3px 2px;font-family:var(--sans);line-height:1.2;}
+.pills{display:flex;flex-wrap:wrap;gap:5px;}
+.pill{display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:18px;border:1.5px solid var(--border-md);background:white;cursor:pointer;font-size:11px;color:var(--mid);font-family:var(--sans);transition:all 0.15s;}
+.pill:hover{border-color:var(--gold);}
+.pill.on{border-color:var(--charcoal);background:var(--charcoal);color:#FAF8F4;}
+.sw{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,0.12);flex-shrink:0;}
+.pcard{background:white;border-radius:14px;border:1px solid var(--border);padding:20px;box-shadow:0 4px 32px rgba(0,0,0,0.08);}
+.watch-wrap{display:flex;justify-content:center;align-items:center;padding:16px 0 20px;}
+.divider{height:1px;background:var(--border);margin:12px 0;}
+.bsumm-ttl{font-size:10px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+.brows{display:flex;flex-direction:column;gap:5px;}
+.brow{display:flex;justify-content:space-between;font-size:11px;}
+.brow .k{color:var(--muted);}.brow .v{font-weight:500;}
+.price-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;}
+.price-lbl{font-size:11px;color:var(--muted);}
+.price-val{font-family:var(--serif);font-size:28px;font-weight:400;}
+.actions{display:flex;flex-direction:column;gap:6px;margin-top:12px;}
+.btn-full{width:100%;padding:12px;border-radius:9px;font-size:12px;font-weight:500;border:none;cursor:pointer;font-family:var(--sans);transition:all 0.18s;}
+.btn-dark{background:var(--charcoal);color:#FAF8F4;}.btn-dark:hover{background:#333;}.btn-dark:disabled{background:#aaa;cursor:not-allowed;}
+.btn-outline{border:1.5px solid var(--border-md)!important;background:transparent;color:var(--charcoal);}.btn-outline:hover{border-color:var(--gold)!important;}
+.btn-ghost{background:transparent;color:var(--muted);}.btn-ghost:hover{color:var(--charcoal);}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:200;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(3px);}
+.modal{background:white;border-radius:18px;padding:32px;width:360px;max-width:90vw;box-shadow:0 20px 60px rgba(0,0,0,0.2);position:relative;}
+.modal h2{font-family:var(--serif);font-size:26px;font-weight:300;margin-bottom:6px;}
+.modal-sub{font-size:13px;color:var(--mid);margin-bottom:24px;}
+.modal-tabs{display:flex;margin-bottom:24px;border:1.5px solid var(--border-md);border-radius:9px;overflow:hidden;}
+.modal-tab{flex:1;padding:9px;font-size:12px;font-weight:500;background:transparent;border:none;cursor:pointer;font-family:var(--sans);color:var(--mid);}
+.modal-tab.on{background:var(--charcoal);color:#FAF8F4;}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+.field input{width:100%;padding:10px 13px;border:1.5px solid var(--border-md);border-radius:9px;font-size:13px;font-family:var(--sans);background:var(--warm);outline:none;transition:border-color 0.15s;}
+.field input:focus{border-color:var(--charcoal);}
+.modal-error{background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;padding:10px 13px;border-radius:8px;font-size:12px;margin-bottom:14px;display:none;}
+.checkout{padding:52px 28px;background:var(--warm);}
+.checkout-grid{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start;}
+.form-card{background:white;border-radius:14px;border:1px solid var(--border);padding:24px;}
+.form-card h3{font-family:var(--serif);font-size:20px;font-weight:400;margin-bottom:18px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.order-summary{background:white;border-radius:14px;border:1px solid var(--border);padding:20px;box-shadow:0 4px 28px rgba(0,0,0,0.07);}
+.order-summary h3{font-family:var(--serif);font-size:18px;font-weight:400;margin-bottom:14px;}
+.summary-item{display:flex;justify-content:space-between;align-items:start;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.summary-item:last-of-type{border-bottom:none;}
+.summary-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;margin-top:4px;border-top:2px solid var(--charcoal);}
+.order-success{text-align:center;padding:40px 20px;}
+.order-success .check{font-size:48px;margin-bottom:16px;}
+.order-success h3{font-family:var(--serif);font-size:26px;font-weight:300;margin-bottom:8px;}
+.order-success p{font-size:13px;color:var(--mid);margin-bottom:20px;}
+.order-id-badge{display:inline-block;background:var(--warm);border:1px solid var(--border-md);border-radius:8px;padding:8px 16px;font-size:12px;font-family:monospace;color:var(--mid);}
+.account{padding:52px 28px;background:var(--warm);}
+.account-grid{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start;}
+.account-nav{background:white;border-radius:14px;border:1px solid var(--border);overflow:hidden;}
+.account-nav-item{display:block;width:100%;padding:12px 16px;font-size:12px;background:none;border:none;border-bottom:1px solid var(--border);cursor:pointer;font-family:var(--sans);text-align:left;color:var(--mid);transition:all 0.15s;}
+.account-nav-item:last-child{border-bottom:none;}
+.account-nav-item:hover{background:var(--warm);color:var(--charcoal);}
+.account-nav-item.on{background:var(--charcoal);color:#FAF8F4;font-weight:500;}
+.account-panel{background:white;border-radius:14px;border:1px solid var(--border);padding:24px;}
+.account-panel h3{font-family:var(--serif);font-size:20px;font-weight:400;margin-bottom:18px;}
+.config-item,.order-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);}
+.config-item:last-child,.order-item:last-child{border-bottom:none;}
+.item-name{font-size:13px;font-weight:500;margin-bottom:3px;}
+.item-sub{font-size:11px;color:var(--muted);}
+.item-actions{display:flex;gap:8px;flex-shrink:0;}
+.btn-sm{padding:6px 12px;border-radius:7px;font-size:11px;font-weight:500;border:none;cursor:pointer;font-family:var(--sans);}
+.btn-sm-dark{background:var(--charcoal);color:#FAF8F4;}
+.btn-sm-outline{background:transparent;border:1.5px solid var(--border-md)!important;color:var(--mid);}
+.btn-sm-red{background:transparent;color:#C62828;border:1.5px solid #FECACA!important;}
+.status-pill-sm{display:inline-block;padding:3px 10px;border-radius:12px;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;}
+.st-pending{background:#FEF3C7;color:#92400E;}.st-confirmed{background:#DBEAFE;color:#1E40AF;}
+.st-building{background:#EDE9FE;color:#5B21B6;}.st-shipped,.st-delivered{background:#D1FAE5;color:#065F46;}
+.st-cancelled{background:#FEE2E2;color:#991B1B;}
+.empty-state{text-align:center;padding:32px;color:var(--muted);font-size:13px;}
+
+/* â”€â”€ AR SECTION (fullscreen overlay) â”€â”€ */
+.ar-sec{padding:0;background:#000;position:relative;}
+.ar-fullscreen{width:100%;height:calc(100vh - 58px);position:relative;overflow:hidden;display:flex;flex-direction:column;}
+.ar-video-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);}
+.ar-canvas{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1);pointer-events:none;z-index:2;}
+.ar-ui{position:relative;z-index:5;display:flex;flex-direction:column;height:100%;pointer-events:none;}
+.ar-status{display:flex;align-items:center;justify-content:center;padding:12px;}
+.ar-status-pill{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,0.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.12);padding:8px 16px;border-radius:30px;font-size:12px;color:#fff;letter-spacing:0.04em;}
+.ar-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.ar-dot.loading{background:#888;animation:pulse 1s infinite;}
+.ar-dot.ready{background:var(--gold);}
+.ar-dot.tracking{background:#4CAF50;animation:pulse 1.5s infinite;}
+.ar-dot.error{background:#E53935;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.ar-guide{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:30%;pointer-events:none;}
+.ar-guide.hidden{display:none;}
+.ar-guide-frame{width:180px;height:64px;border:2px dashed rgba(201,168,76,0.85);border-radius:32px;display:flex;align-items:center;justify-content:center;animation:glow 2s infinite;}
+@keyframes glow{0%,100%{border-color:rgba(201,168,76,0.6);box-shadow:0 0 0 0 rgba(201,168,76,0)}50%{border-color:rgba(201,168,76,1);box-shadow:0 0 12px 2px rgba(201,168,76,0.25)}}
+.ar-guide-label{font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:rgba(201,168,76,0.9);margin-top:10px;}
+.ar-bottom{padding:16px 20px 28px;background:linear-gradient(to top,rgba(0,0,0,0.85) 60%,transparent);pointer-events:all;}
+.ar-ctrl-row{display:flex;gap:10px;margin-bottom:14px;}
+.ar-btn{flex:1;padding:12px;border-radius:10px;font-size:12px;font-weight:500;border:none;cursor:pointer;font-family:var(--sans);}
+.ar-btn-on{background:var(--gold);color:var(--charcoal);}
+.ar-btn-off{background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.2);}
+.ar-btn-back{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.12);}
+.ar-selector-lbl{font-size:10px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:8px;}
+.ar-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;}
+.ar-scroll::-webkit-scrollbar{display:none;}
+.ar-thumb{width:48px;height:48px;flex-shrink:0;border-radius:50%;overflow:hidden;border:2.5px solid transparent;cursor:pointer;transition:all 0.15s;background:#000;}
+.ar-thumb img{width:100%;height:100%;object-fit:contain;}
+.ar-thumb.on{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,0.35);}
+.ar-thumb-case{border-radius:8px;}
+
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:300;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+.toast{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:10px;font-size:13px;box-shadow:0 4px 20px rgba(0,0,0,0.25);pointer-events:all;animation:slideInR 0.3s ease;max-width:320px;color:#FAF8F4;}
+.toast.success{background:var(--green);}.toast.error{background:var(--red);}.toast.info{background:var(--charcoal);}
+@keyframes slideInR{from{transform:translateX(20px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+.footer{background:var(--charcoal);color:rgba(250,248,244,0.6);padding:40px 28px 26px;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;margin-bottom:22px;}
+.fbrand-logo{height:38px;width:auto;margin-bottom:9px;filter:brightness(0) invert(1);opacity:0.82;}
+.fbrand p{font-size:12px;line-height:1.7;font-weight:300;max-width:240px;}
+.fcol h4{font-size:10px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#FAF8F4;margin-bottom:9px;}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.fcol li button{font-size:12px;color:rgba(250,248,244,0.5);background:none;border:none;cursor:pointer;font-family:var(--sans);text-align:left;padding:0;}
+.fcol li button:hover{color:#FAF8F4;}
+.footer-bot{border-top:1px solid rgba(255,255,255,0.08);padding-top:13px;display:flex;justify-content:space-between;align-items:center;}
+.disclaim{font-size:11px;color:rgba(250,248,244,0.3);max-width:400px;line-height:1.6;}
+.wc{position:relative;display:flex;flex-direction:column;align-items:center;width:var(--wc-size,180px);filter:drop-shadow(0 14px 36px rgba(0,0,0,0.30));}
+.wc-strap-top,.wc-strap-bottom{width:47%;position:relative;overflow:hidden;flex-shrink:0;}
+.wc-strap-top{height:calc(var(--wc-size,180px)*0.88);border-radius:calc(var(--wc-size,180px)*0.06) calc(var(--wc-size,180px)*0.06) 0 0;}
+.wc-strap-bottom{height:calc(var(--wc-size,180px)*0.96);border-radius:0 0 calc(var(--wc-size,180px)*0.06) calc(var(--wc-size,180px)*0.06);}
+.wc-jubilee-links{position:absolute;inset:0;display:flex;flex-direction:column;gap:1px;padding:1px;}
+.wc-jubilee-row{display:flex;gap:1px;flex:1;}
+.wc-jubilee-c{flex:3;border-radius:2px;background:inherit;border:0.5px solid rgba(255,255,255,0.18);}
+.wc-jubilee-s{flex:1;border-radius:2px;background:inherit;border:0.5px solid rgba(255,255,255,0.1);filter:brightness(0.9);}
+.wc-case{position:relative;width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;flex-shrink:0;z-index:1;}
+.wc-case-img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;height:100%;object-fit:contain;display:block;}
+.wc-dial-seat{position:absolute;width:76%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;}
+.wc-dial-img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;height:100%;object-fit:cover;display:block;}
+.wc-bezel-seat{position:absolute;width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;}
+/* Bezel PNGs are opaque JPEG-style art: mask out the centre so the dial (z-index 2) shows through while the outer ring stays visible. */
+.wc-bezel-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block;
+  -webkit-mask-image:radial-gradient(circle closest-side,transparent 0,transparent 72%,#000 78%,#000 100%);
+  mask-image:radial-gradient(circle closest-side,transparent 0,transparent 72%,#000 78%,#000 100%);
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:center;mask-position:center;}
+.wc-hands{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:76%;aspect-ratio:1/1;z-index:4;}
+.wc-hand{position:absolute;left:50%;transform-origin:50% 100%;border-radius:40% 40% 20% 20%;}
+.wc-hand-hour{width:5.5%;height:30%;bottom:50%;margin-left:-2.75%;background:var(--hand-color,#E0E0E0);}
+.wc-hand-minute{width:3.8%;height:40%;bottom:50%;margin-left:-1.9%;background:var(--hand-color,#E0E0E0);}
+.wc-hand-second{width:1.8%;height:45%;bottom:50%;margin-left:-0.9%;background:#E53935;border-radius:40% 40% 0 0;}
+.wc-hand-second::after{content:'';position:absolute;bottom:-20%;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;border:2px solid #E53935;background:transparent;}
+.wc-centre-cap{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:7%;aspect-ratio:1;border-radius:50%;background:rgba(10,10,10,0.85);z-index:5;}
+.wc-centre-dot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:3.5%;aspect-ratio:1;border-radius:50%;background:var(--hand-color,#E0E0E0);z-index:6;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast-container" id="toasts"></div>
+
+<script>
+// â•â•â• ASSETS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+const PLACEHOLDER_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect width='100%25' height='100%25' fill='%23f2eee6'/><circle cx='150' cy='150' r='116' fill='none' stroke='%23c9a84c' stroke-width='4'/><text x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle' fill='%235a5a5a' font-size='16' font-family='Arial'>Momente</text></svg>";
+const LOGO_SRC = PLACEHOLDER_IMG;
+const DIAL_IMGS = {
+  "Black Floral": "./assets/dial.png",
+  "Spiral Roman": "./assets/dial(1).png",
+  "Green Honeycomb": "./assets/diall.png",
+  "Teal Honeycomb": "./assets/turq dial.png",
+  "Mint Honeycomb": "./assets/clo dial.png",
+  "Arabic Grey": "./assets/grey dial.png",
+  "Arabic Pink": "./assets/pink dial.png",
+  "Arabic Blue": "./assets/blue dial.png",
+  "Green Skeleton": "./assets/diall.png",
+  "Arabic Silver": "./assets/grey dial.png",
+  "Teal Wave": "./assets/bluu dial.png",
+  "Purple Diver": "./assets/purple dial.png",
+  "Casino Roulette": "./assets/poker dial.png",
+  "Arabic Olive": "./assets/p dial.png",
+  "Mint Skeleton": "./assets/clo dial.png"
+};
+const DIAL_DATA = [{id:"Black_Floral",name:"Black Floral",price:50},{id:"Spiral_Roman",name:"Spiral Roman",price:45},{id:"Green_Honeycomb",name:"Green Honeycomb",price:40},{id:"Teal_Honeycomb",name:"Teal Honeycomb",price:40},{id:"Mint_Honeycomb",name:"Mint Honeycomb",price:35},{id:"Arabic_Grey",name:"Arabic Grey",price:30},{id:"Arabic_Pink",name:"Arabic Pink",price:35},{id:"Arabic_Blue",name:"Arabic Blue",price:35},{id:"Green_Skeleton",name:"Green Skeleton",price:55},{id:"Arabic_Silver",name:"Arabic Silver",price:30},{id:"Teal_Wave",name:"Teal Wave",price:25},{id:"Purple_Diver",name:"Purple Diver",price:30},{id:"Casino_Roulette",name:"Casino Roulette",price:60},{id:"Arabic_Olive",name:"Arabic Olive",price:30},{id:"Mint_Skeleton",name:"Mint Skeleton",price:55}];
+const CASE_IMGS = {
+  "GMT Batman": "./assets/dial and bezel.png",
+  "Full Black PVD": "./assets/bezel.png",
+  "Silver Fluted": "./assets/dial and bezel 2.png",
+  "Gold Fluted": "./assets/dial and bezel.png",
+  "Rose Gold Fluted": "./assets/dial and bezel 2.png",
+  "Sub Black Bezel": "./assets/bezel.png",
+  "Green Sub": "./assets/dial and bezel 2.png",
+  "GMT Pepsi": "./assets/dial and bezel.png"
+};
+const CASE_BEZEL_IMGS = {
+  "GMT Batman": "./assets/bezel.png",
+  "Full Black PVD": "./assets/bezel.png",
+  "Silver Fluted": "./assets/bezel.png",
+  "Gold Fluted": "./assets/bezel.png",
+  "Rose Gold Fluted": "./assets/bezel.png",
+  "Sub Black Bezel": "./assets/bezel.png",
+  "Green Sub": "./assets/bezel.png",
+  "GMT Pepsi": "./assets/bezel.png"
+};
+const CASE_DATA=[{id:"GMT_Batman",name:"GMT Batman",price:65},{id:"Full_Black_PVD",name:"Full Black PVD",price:80},{id:"Silver_Fluted",name:"Silver Fluted",price:55},{id:"Gold_Fluted",name:"Gold Fluted",price:75},{id:"Rose_Gold_Fluted",name:"Rose Gold Fluted",price:70},{id:"Sub_Black_Bezel",name:"Sub Black Bezel",price:60},{id:"Green_Sub",name:"Green Sub",price:65},{id:"GMT_Pepsi",name:"GMT Pepsi",price:65}];
+
+
+// â•â•â• API CLIENT â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+const API_BASE = 'http://localhost:3001/api';
+let authToken   = localStorage.getItem('momente_token') || null;
+let sessionId   = localStorage.getItem('momente_session') || (() => {
+  const id = 'sess_' + Math.random().toString(36).slice(2);
+  localStorage.setItem('momente_session', id);
+  return id;
+})();
+let currentUser = null;
+
+async function apiFetch(method, path, body) {
+  try {
+    const h = {'Content-Type':'application/json','X-Session-Id':sessionId};
+    if (authToken) h['Authorization'] = 'Bearer ' + authToken;
+    const res = await fetch(API_BASE + path, {method, headers:h, body:body?JSON.stringify(body):undefined});
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Request failed');
+    return data;
+  } catch(e) {
+    if (e.message.includes('fetch') || e.message.includes('Failed')) throw new Error('Backend offline â€” running in local mode');
+    throw e;
+  }
+}
+
+// â•â•â• APP STATE â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+const BASE = 299;
+const STRAP_OPTS = [
+  {id:'s1',name:'Black Leather', color:'#1C1C1C',type:'leather',price:0},
+  {id:'s2',name:'Brown Leather', color:'#6B3A2A',type:'leather',price:15},
+  {id:'s3',name:'NATO Olive',    color:'#4A5E35',type:'nato',   price:20},
+  {id:'s4',name:'Jubilee Steel', color:'#C4C4C4',type:'jubilee',price:85},
+  {id:'s5',name:'Rubber Black',  color:'#222222',type:'rubber', price:25},
+];
+const HANDS_OPTS = [
+  {id:'h1',name:'Baton Silver',  color:'#E2E2E2',price:0},
+  {id:'h2',name:'Sword Gold',    color:'#D4AF37',price:20},
+  {id:'h3',name:'Skeleton Black',color:'#282828',price:35},
+  {id:'h4',name:'Lume Blue',     color:'#6AADCF',price:25},
+];
+const SIZE_OPTS = [
+  {id:'sz36',name:'36mm',price:-10},
+  {id:'sz40',name:'40mm',price:0},
+];
+const DFLT = {dial:'Purple_Diver',case:'GMT_Batman',hands:'h1',strap:'s1',size:'sz40'};
+
+let cfg = {...DFLT};
+let page = 'hero';
+let authModal = false, authTab = 'login';
+let cartCount = 0, cartItems = [];
+let accountTab = 'configs';
+let savedConfigs = [], orderHistory = [];
+let lastOrderId = null;
+
+// AR state
+let arReady=false, arTracking=false, arStream=null, arSessionStart=null;
+let mpHands=null, mpCamera=null;
+let smoothWrist=null, smoothAngle=null, smoothScale=null;
+const SMOOTH=0.3;
+let lastLandmarks=null;
+
+// Offscreen canvas for watch face
+const watchOffscreen = document.createElement('canvas');
+watchOffscreen.width = watchOffscreen.height = 400;
+const wCtx = watchOffscreen.getContext('2d');
+const caseImgEl = new Image(), dialImgEl = new Image();
+let caseLoaded=false, dialLoaded=false;
+const DIAL_FIT_RATIO = 0.76;
+
+// â•â•â• GETTERS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+function getDialOpt()  { return DIAL_DATA.find(o=>o.id===cfg.dial)  || DIAL_DATA[0]; }
+function getCaseOpt()  { return CASE_DATA.find(o=>o.id===cfg.case)  || CASE_DATA[0]; }
+function getHandsOpt() { return HANDS_OPTS.find(o=>o.id===cfg.hands)|| HANDS_OPTS[0]; }
+function getStrapOpt() { return STRAP_OPTS.find(o=>o.id===cfg.strap)|| STRAP_OPTS[0]; }
+function getSizeOpt()  { return SIZE_OPTS.find(o=>o.id===cfg.size)  || SIZE_OPTS[1]; }
+/** Map saved/API size labels (including legacy) to current SIZE_OPTS id. */
+function sizeIdFromSaved(name) {
+  const n = (name || '').trim();
+  const legacy = { '38mm': 'sz36', '36mm': 'sz36', '40mm': 'sz40', '42mm': 'sz40', '44mm': 'sz40' };
+  if (legacy[n]) return legacy[n];
+  const hit = SIZE_OPTS.find(s => s.name === n);
+  return hit ? hit.id : 'sz40';
+}
+function total() { return BASE+getDialOpt().price+getCaseOpt().price+getHandsOpt().price+getStrapOpt().price+getSizeOpt().price; }
+/** Format amounts as Egyptian Pounds (display only; same numeric catalog values). */
+function fmtEgp(n) {
+  const x = Number(n);
+  if (Number.isNaN(x)) return '';
+  return x.toLocaleString('en-EG', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + '\u00A0EGP';
+}
+
+// â•â•â• TOAST â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+function toast(msg, type='info', ms=3000) {
+  const el=document.createElement('div');
+  el.className='toast '+type;
+  el.innerHTML=`<span>${{success:'âœ“',error:'âœ•',info:'â—ˆ'}[type]||'â—ˆ'}</span><span>${msg}</span>`;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(()=>el.remove(), ms);
+}
+
+// â•â•â• WATCH BUILDER â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+function clockAngles() {
+  const now=new Date(),s=now.getSeconds(),m=now.getMinutes()+s/60,h=(now.getHours()%12)+m/60;
+  return {h:h*30,m:m*6,s:s*6};
+}
+function strapInner(strap) {
+  if (strap.type==='jubilee') {
+    const rows=Array.from({length:10},()=>`<div class="wc-jubilee-row" style="background:${strap.color}"><div class="wc-jubilee-s" style="background:${strap.color}"></div><div class="wc-jubilee-c" style="background:${strap.color}"></div><div class="wc-jubilee-s" style="background:${strap.color}"></div></div>`).join('');
+    return `<div class="wc-jubilee-links">${rows}</div>`;
+  }
+  if (strap.type==='nato') return `<div style="position:absolute;left:15%;top:0;bottom:0;width:1px;background:rgba(255,255,255,0.2)"></div><div style="position:absolute;right:15%;top:0;bottom:0;width:1px;background:rgba(255,255,255,0.2)"></div>`;
+  return `<div style="position:absolute;top:0;bottom:0;left:30%;width:18%;background:rgba(255,255,255,0.06);border-radius:2px"></div>`;
+}
+function buildWatch(sz) {
+  const d=getDialOpt(),c=getCaseOpt(),h=getHandsOpt(),s=getStrapOpt(),ang=clockAngles();
+  const dImg=DIAL_IMGS[d.name]||'',cImg=CASE_IMGS[c.name]||'',bImg=CASE_BEZEL_IMGS[c.name]||'';
+  return `<div class="wc" style="--wc-size:${sz}px">
+    <div class="wc-strap-top" style="background:${s.color}">${strapInner(s)}</div>
+    <div class="wc-case">
+      ${cImg?`<img class="wc-case-img" src="${cImg}" alt="case">`:`<div style="position:absolute;inset:0;background:#B8BEC7;border-radius:50%"></div>`}
+      <div class="wc-dial-seat">${dImg?`<img class="wc-dial-img" src="${dImg}" alt="dial">`:`<div style="position:absolute;inset:0;background:#1A1A2E;border-radius:50%"></div>`}</div>
+      ${bImg?`<div class="wc-bezel-seat"><img class="wc-bezel-img" src="${bImg}" alt="bezel"></div>`:''}
+      <div class="wc-hands" style="--hand-color:${h.color}">
+        <div class="wc-hand wc-hand-hour" style="transform:rotate(${ang.h}deg)"></div>
+        <div class="wc-hand wc-hand-minute" style="transform:rotate(${ang.m}deg)"></div>
+        <div class="wc-hand wc-hand-second" style="transform:rotate(${ang.s}deg)"></div>
+        <div class="wc-centre-cap"></div>
+        <div class="wc-centre-dot" style="background:${h.color}"></div>
+      </div>
+    </div>
+    <div class="wc-strap-bottom" style="background:${s.color}">${strapInner(s)}</div>
+  </div>`;
+}
+
+// â•â•â• AR SYSTEM â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+function preRenderWatchFace() {
+  caseLoaded=false; dialLoaded=false;
+  const d=getDialOpt(), c=getCaseOpt();
+  caseImgEl.onload=()=>{caseLoaded=true;drawWatchFace();};
+  dialImgEl.onload=()=>{dialLoaded=true;drawWatchFace();};
+  caseImgEl.src=CASE_IMGS[c.name]||'';
+  dialImgEl.src=DIAL_IMGS[d.name]||'';
+}
+
+function drawWatchFace() {
+  if (!caseLoaded||!dialLoaded) return;
+  const W=400, CX=200, CY=200;
+  wCtx.clearRect(0,0,W,W);
+  // Case
+  wCtx.save();wCtx.beginPath();wCtx.arc(CX,CY,200,0,Math.PI*2);wCtx.clip();
+  const ca=caseImgEl.naturalWidth/caseImgEl.naturalHeight;
+  const [cw,ch]=ca>=1?[W,W/ca]:[W*ca,W];
+  wCtx.drawImage(caseImgEl,CX-cw/2,CY-ch/2,cw,ch);wCtx.restore();
+  // Dial
+  const ds=W*DIAL_FIT_RATIO;
+  const dx=CX-ds/2, dy=CY-ds/2;
+  wCtx.save();wCtx.beginPath();wCtx.arc(CX,CY,ds/2,0,Math.PI*2);wCtx.clip();
+  const da=dialImgEl.naturalWidth/dialImgEl.naturalHeight;
+  const [dw,dh]=da>=1?[ds,ds/da]:[ds*da,ds];
+  wCtx.drawImage(dialImgEl,CX-dw/2,CY-dh/2,dw,dh);wCtx.restore();
+}
+
+function drawArHands(ctx, W) {
+  const now=new Date(),sec=now.getSeconds()+now.getMilliseconds()/1000;
+  const min=now.getMinutes()+sec/60, hr=(now.getHours()%12)+min/60;
+  const sA=sec*6*Math.PI/180-Math.PI/2;
+  const mA=min*6*Math.PI/180-Math.PI/2;
+  const hA=hr*30*Math.PI/180-Math.PI/2;
+  const R=W*(DIAL_FIT_RATIO/2);
+  function hand(a,len,w,col) {
+    ctx.save();ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';
+    ctx.shadowColor='rgba(0,0,0,0.4)';ctx.shadowBlur=3;
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*len,Math.sin(a)*len);ctx.stroke();ctx.restore();
+  }
+  hand(hA,R*0.55,W*0.025,'#E8E8E8');
+  hand(mA,R*0.78,W*0.018,'#E8E8E8');
+  // Second
+  ctx.save();ctx.strokeStyle='#E53935';ctx.lineWidth=W*0.009;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-Math.cos(sA)*R*0.18,-Math.sin(sA)*R*0.18);
+  ctx.lineTo(Math.cos(sA)*R*0.82,Math.sin(sA)*R*0.82);ctx.stroke();ctx.restore();
+  // Centre
+  ctx.beginPath();ctx.arc(0,0,W*0.032,0,Math.PI*2);ctx.fillStyle='rgba(10,10,10,0.9)';ctx.fill();
+  ctx.beginPath();ctx.arc(0,0,W*0.016,0,Math.PI*2);ctx.fillStyle='#E8E8E8';ctx.fill();
+}
+
+function smoothVal(prev,next,f) {
+  if(prev===null)return next;
+  return {x:prev.x+f*(next.x-prev.x),y:prev.y+f*(next.y-prev.y)};
+}
+function smoothNum(prev,next,f) { return prev===null?next:prev+f*(next-prev); }
+function smoothAngleFn(prev,next,f) {
+  if(prev===null)return next;
+  let d=next-prev;
+  while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
+  return prev+f*d;
+}
+
+function onHandResults(results) {
+  lastLandmarks=results;
+  const cvs=document.getElementById('ar-canvas');
+  if (!cvs) return;
+  const ctx=cvs.getContext('2d');
+  ctx.clearRect(0,0,cvs.width,cvs.height);
+
+  if (!results.multiHandLandmarks||!results.multiHandLandmarks.length) {
+    arTracking=false;
+    const guide=document.getElementById('ar-guide');
+    if(guide)guide.classList.remove('hidden');
+    updateArStatus('ready','Show your wrist');
+    return;
+  }
+
+  arTracking=true;
+  const guide=document.getElementById('ar-guide');
+  if(guide)guide.classList.add('hidden');
+  updateArStatus('tracking','Tracking wrist');
+
+  const lm=results.multiHandLandmarks[0];
+  const W=cvs.width, H=cvs.height;
+  const pt=p=>{return {x:p.x*W,y:p.y*H};}
+  const wrist=pt(lm[0]),idx=pt(lm[5]),pinky=pt(lm[17]),mid=pt(lm[9]);
+
+  const wristW=Math.hypot(idx.x-pinky.x,idx.y-pinky.y);
+  const watchD=wristW*1.85;
+  const rawAngle=Math.atan2(idx.y-pinky.y,idx.x-pinky.x);
+
+  const dLen=Math.hypot(mid.x-wrist.x,mid.y-wrist.y)||1;
+  const off=watchD*0.28;
+  const anchor={x:wrist.x+(mid.x-wrist.x)/dLen*off,y:wrist.y+(mid.y-wrist.y)/dLen*off};
+
+  smoothWrist=smoothVal(smoothWrist,anchor,SMOOTH);
+  smoothAngle=smoothAngleFn(smoothAngle,rawAngle,SMOOTH);
+  smoothScale=smoothNum(smoothScale,watchD,SMOOTH);
+
+  ctx.save();
+  ctx.translate(smoothWrist.x,smoothWrist.y);
+  ctx.rotate(smoothAngle+Math.PI/2);
+  ctx.globalAlpha=0.95;
+  const D=smoothScale;
+  ctx.drawImage(watchOffscreen,-D/2,-D/2,D,D);
+  drawArHands(ctx,D);
+  ctx.restore();
+}
+
+function updateArStatus(state,msg) {
+  const dot=document.getElementById('ar-status-dot');
+  const txt=document.getElementById('ar-status-text');
+  if(dot){dot.className='ar-dot '+state;}
+  if(txt)txt.textContent=msg;
+}
+
+async function initMediaPipe() {
+  updateArStatus('loading','Loading MediaPipeâ€¦');
+  try {
+    mpHands = new Hands({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915/${f}`});
+    mpHands.setOptions({maxNumHands:1,modelComplexity:1,minDetectionConfidence:0.7,minTrackingConfidence:0.6});
+    mpHands.onResults(onHandResults);
+    updateArStatus('ready','Show your wrist to the camera');
+    arReady=true;
+  } catch(e) {
+    updateArStatus('error','Failed to load MediaPipe');
+    console.error(e);
+  }
+}
+
+async function startArCamera() {
+  updateArStatus('loading','Starting cameraâ€¦');
+  try {
+    arStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});
+    const video=document.getElementById('ar-video');
+    if(video){video.srcObject=arStream;video.play();}
+    mpCamera = new Camera(video, {
+      onFrame: async()=>{ if(mpHands) await mpHands.send({image:video}); },
+      width:1280,height:720
+    });
+    await mpCamera.start();
+    arSessionStart=Date.now();
+    updateArStatus('ready','Show your wrist to the camera');
+    // Log to backend
+    try { await apiFetch('POST','/ar/session',{dial_id:getDialOpt().id,case_id:getCaseOpt().id,session_id:sessionId}); } catch{}
+  } catch(e) {
+    updateArStatus('error','Camera denied â€” use localhost');
+  }
+}
+
+async function stopArCamera() {
+  if(mpCamera){try{mpCamera.stop();}catch{}mpCamera=null;}
+  if(arStream){arStream.getTracks().forEach(t=>t.stop());arStream=null;}
+  if(arSessionStart) {
+    const dur=Math.round((Date.now()-arSessionStart)/1000);
+    try { await apiFetch('POST','/ar/session',{dial_id:getDialOpt().id,case_id:getCaseOpt().id,duration_s:dur,session_id:sessionId}); } catch{}
+    arSessionStart=null;
+  }
+  arTracking=false;smoothWrist=null;smoothAngle=null;smoothScale=null;
+  updateArStatus('ready','Camera stopped');
+  render();
+}
+
+function resizeArCanvas() {
+  const cvs=document.getElementById('ar-canvas');
+  if(!cvs) return;
+  cvs.width=cvs.offsetWidth;
+  cvs.height=cvs.offsetHeight;
+}
+
+function loadArScripts(cb) {
+  const scripts=[
+    'https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js',
+    'https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1675466124/drawing_utils.js',
+    'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915/hands.js',
+  ];
+  let i=0;
+  function next() {
+    if(i>=scripts.length){cb();return;}
+    const s=document.createElement('script');
+    s.src=scripts[i++];s.onload=next;s.onerror=()=>{updateArStatus('error','Failed to load AR scripts â€” check internet');}
+    document.head.appendChild(s);
+  }
+  next();
+}
+
+// â•â•â• ACTIONS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+function pickDial(id)  { cfg.dial=id;  preRenderWatchFace(); render(); }
+function pickCase(id)  { cfg.case=id;  preRenderWatchFace(); render(); }
+function pickHands(id) { cfg.hands=id; render(); }
+function pickStrap(id) { cfg.strap=id; render(); }
+function pickSize(id)  { cfg.size=id;  render(); }
+
+async function handleSaveConfig() {
+  if(!currentUser){showAuthModal();return;}
+  try {
+    const d=getDialOpt(),c=getCaseOpt();
+    await apiFetch('POST','/configurations',{dial_id:d.id,case_id:c.id,hands:getHandsOpt().name,strap:getStrapOpt().name,size:getSizeOpt().name,name:`${d.name} + ${c.name}`});
+    toast('Configuration saved','success');
+  } catch(e){toast(e.message,'error');}
+}
+
+async function handleAddToCart() {
+  try {
+    const d=getDialOpt(),c=getCaseOpt();
+    const config=await apiFetch('POST','/configurations',{dial_id:d.id,case_id:c.id,hands:getHandsOpt().name,strap:getStrapOpt().name,size:getSizeOpt().name,name:`${d.name} + ${c.name}`});
+    await apiFetch('POST','/cart',{configuration_id:config.id});
+    cartCount++;render();
+    toast(`Added to cart — ${fmtEgp(total())}`,'success');
+  } catch(e) {
+    toast(`Added to cart — ${fmtEgp(total())} (offline mode)`,'info');
+  }
+}
+
+function showAuthModal() { authModal=true; render(); }
+function hideAuthModal() { authModal=false; render(); }
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const err=document.getElementById('auth-error');err.style.display='none';
+  try {
+    const data=await apiFetch('POST','/auth/login',{email:document.getElementById('login-email').value,password:document.getElementById('login-pass').value});
+    authToken=data.token;currentUser=data.user;localStorage.setItem('momente_token',authToken);
+    try{await apiFetch('POST','/cart/merge',{session_id:sessionId});}catch{}
+    hideAuthModal();toast(`Welcome back, ${data.user.name}!`,'success');render();
+  } catch(e){err.textContent=e.message;err.style.display='block';}
+}
+
+async function handleRegister(e) {
+  e.preventDefault();
+  const err=document.getElementById('auth-error');err.style.display='none';
+  try {
+    const data=await apiFetch('POST','/auth/register',{name:document.getElementById('reg-name').value,email:document.getElementById('reg-email').value,password:document.getElementById('reg-pass').value});
+    authToken=data.token;currentUser=data.user;localStorage.setItem('momente_token',authToken);
+    hideAuthModal();toast(`Welcome, ${data.user.name}!`,'success');render();
+  } catch(e){err.textContent=e.message;err.style.display='block';}
+}
+
+function handleLogout() {
+  authToken=null;currentUser=null;cartCount=0;localStorage.removeItem('momente_token');
+  go('hero');toast('Logged out','info');
+}
+
+async function loadUserData() {
+  if(!authToken)return;
+  try {
+    currentUser=await apiFetch('GET','/auth/me');
+    const cart=await apiFetch('GET','/cart');
+    cartCount=cart.count||0;render();
+  } catch{authToken=null;localStorage.removeItem('momente_token');}
+}
+
+async function loadAccountData() {
+  try {
+    savedConfigs=await apiFetch('GET','/configurations');
+    orderHistory=await apiFetch('GET','/orders');
+    render();
+  } catch(e){toast(e.message,'error');}
+}
+
+async function loadCart() {
+  try {
+    const c=await apiFetch('GET','/cart');
+    cartItems=c.items||[];cartCount=c.count||0;render();
+  } catch{}
+}
+
+async function removeCartItem(id) {
+  try{await apiFetch('DELETE',`/cart/${id}`);await loadCart();toast('Removed','info');}
+  catch(e){toast(e.message,'error');}
+}
+
+async function handleDeleteConfig(id) {
+  try{await apiFetch('DELETE',`/configurations/${id}`);savedConfigs=savedConfigs.filter(c=>c.id!==id);toast('Deleted','info');render();}
+  catch(e){toast(e.message,'error');}
+}
+
+async function handleLoadConfig(c) {
+  cfg={dial:c.dial_id,case:c.case_id,hands:HANDS_OPTS.find(h=>h.name===c.hands)?.id||'h1',strap:STRAP_OPTS.find(s=>s.name===c.strap)?.id||'s1',size:sizeIdFromSaved(c.size)};
+  preRenderWatchFace();go('config');toast('Configuration loaded','success');
+}
+
+async function handleCheckout(e) {
+  e.preventDefault();
+  const btn=document.getElementById('checkout-btn');btn.disabled=true;btn.textContent='Placing orderâ€¦';
+  try {
+    const data=await apiFetch('POST','/orders/checkout',{session_id:sessionId,shipping_name:document.getElementById('sh-name').value,shipping_email:document.getElementById('sh-email').value,shipping_address:{line1:document.getElementById('sh-line1').value,city:document.getElementById('sh-city').value,postcode:document.getElementById('sh-postcode').value,country:document.getElementById('sh-country').value},notes:document.getElementById('sh-notes').value});
+    lastOrderId=data.order_id;cartItems=[];cartCount=0;render();
+  } catch(e){toast(e.message,'error');btn.disabled=false;btn.textContent='Place Order';}
+}
+
+function go(p) {
+  if(p==='ar') {
+    if(arStream) stopArCamera();
+    page=p;render();
+    setTimeout(()=>{
+      resizeArCanvas();
+      loadArScripts(()=>initMediaPipe());
+    },100);
+    return;
+  }
+  if(page==='ar'&&arStream) stopArCamera();
+  page=p;
+  if(p==='account'&&currentUser) loadAccountData();
+  if(p==='checkout') loadCart();
+  render();
+}
+
+// â•â•â• UI HELPERS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+function thumbsHTML(data,imgs,selId,fn) {
+  return data.map(o=>{const on=selId===o.id,img=imgs[o.name]||'';return `<div class="part-thumb${on?' on':''}" onclick="${fn}('${o.id}')" title="${o.name} (+${fmtEgp(o.price)})"><img src="${img}" alt="${o.name}"><div class="part-name">${o.name}</div></div>`;}).join('');
+}
+function pillsHTML(opts,selId,fn) {
+  return opts.map(o=>{const on=selId===o.id,sw=o.color?`<span class="sw" style="background:${o.color}"></span>`:'',p=o.price>0?` +${fmtEgp(o.price)}`:o.price<0?` ${fmtEgp(o.price)}`:'';return `<button class="pill${on?' on':''}" onclick="${fn}('${o.id}')">${sw}${o.name}${p?`<span style="font-size:9px;opacity:0.5"> ${p}</span>`:''}</button>`;}).join('');
+}
+function statusBadge(s) { return `<span class="status-pill-sm st-${s}">${s}</span>`; }
+
+// â•â•â• PAGE RENDERERS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+function heroPage() {
+  return `<div class="sec active hero"><div class="hero-inner"><div>
+    <p class="eyebrow">Seiko Mod Configurator</p>
+    <h1 class="h1">Your watch,<br><em>your vision.</em><br>Visualised live.</h1>
+    <p class="hero-sub">Choose from your real case and dial inventory. Price updates live. Try it on your wrist with AR.</p>
+    <div><button class="btn-p" onclick="go('config')">Build Your Watch</button><button class="btn-s" onclick="go('ar')">Try AR</button></div>
+    <div class="badges"><span class="badge">15 Real Dials</span><span class="badge">8 Real Cases</span><span class="badge">MediaPipe AR</span><span class="badge">Full Backend</span></div>
+  </div><div style="display:flex;justify-content:center">${buildWatch(175)}</div></div></div>`;
+}
+
+function aboutPage() {
+  return `<div class="sec active about"><div class="about-inner">
+    <p class="eyebrow">Why MomÃ©nte</p><h2 class="sec-h2">Confidence before<br><em>you commit.</em></h2>
+    <p class="about-lead">Purchasing a custom Seiko mod online is a leap of faith. MomÃ©nte bridges the gap â€” a full-stack configurator with real inventory, database backend, and MediaPipe AR wrist tracking.</p>
+    <div class="acards">
+      <div class="acard"><h3>Real Inventory</h3><p>15 dials and 8 cases using your actual product photography. Backed by SQLite via Node.js/Express.</p></div>
+      <div class="acard"><h3>Full Stack</h3><p>JWT auth, saved configurations, cart, checkout, and order tracking â€” all persisted to a real database.</p></div>
+      <div class="acard"><h3>MediaPipe AR</h3><p>21-point hand landmark detection. Wrist position, width, and rotation tracked in real time. Every session logged for analytics.</p></div>
+    </div>
+  </div></div>`;
+}
+
+function configPage() {
+  const t=total(),d=getDialOpt(),c=getCaseOpt();
+  return `<div class="sec active config"><div class="config-inner">
+    <div class="config-hdr"><p class="eyebrow">Configure</p><h2 class="sec-h2">Build Your Watch</h2><p>Select your case and dial, then finish every detail.</p></div>
+    <div class="config-grid">
+      <div class="opts">
+        <div><p class="opt-lbl">Case &amp; Bezel — <span style="color:var(--gold);font-weight:500">${c.name} (+${fmtEgp(c.price)})</span></p><div class="thumb-grid-4">${thumbsHTML(CASE_DATA,CASE_IMGS,cfg.case,'pickCase')}</div></div>
+        <div><p class="opt-lbl">Dial — <span style="color:var(--gold);font-weight:500">${d.name} (+${fmtEgp(d.price)})</span></p><div class="thumb-grid-5">${thumbsHTML(DIAL_DATA,DIAL_IMGS,cfg.dial,'pickDial')}</div></div>
+        <div><p class="opt-lbl">Hands</p><div class="pills">${pillsHTML(HANDS_OPTS,cfg.hands,'pickHands')}</div></div>
+        <div><p class="opt-lbl">Strap / Bracelet</p><div class="pills">${pillsHTML(STRAP_OPTS,cfg.strap,'pickStrap')}</div></div>
+        <div><p class="opt-lbl">Size</p><div class="pills">${pillsHTML(SIZE_OPTS,cfg.size,'pickSize')}</div></div>
+      </div>
+      <div><div class="pcard">
+        <div class="watch-wrap">${buildWatch(getSizeOpt().name === '36mm' ? 172 : 186)}</div>
+        <div class="divider"></div>
+        <p class="bsumm-ttl">Selected Build</p>
+        <div class="brows">
+          <div class="brow"><span class="k">Case</span><span class="v">${c.name}</span></div>
+          <div class="brow"><span class="k">Dial</span><span class="v">${d.name}</span></div>
+          <div class="brow"><span class="k">Hands</span><span class="v">${getHandsOpt().name}</span></div>
+          <div class="brow"><span class="k">Strap</span><span class="v">${getStrapOpt().name}</span></div>
+          <div class="brow"><span class="k">Size</span><span class="v">${getSizeOpt().name}</span></div>
+        </div>
+        <div class="divider"></div>
+        <div class="price-row"><span class="price-lbl">Total price</span><span class="price-val">${fmtEgp(t)}</span></div>
+        <div class="actions">
+          <button class="btn-full btn-dark" onclick="handleAddToCart()">Add to Cart — ${fmtEgp(t)}</button>
+          <button class="btn-full btn-outline" style="border:1.5px solid var(--border-md)" onclick="handleSaveConfig()">${currentUser?'Save Configuration':'Save (Login Required)'}</button>
+          <button class="btn-full btn-ghost" onclick="cfg={...DFLT};preRenderWatchFace();render()">Reset to Default</button>
+        </div>
+      </div></div>
+    </div>
+  </div></div>`;
+}
+
+function arPage() {
+  return `<div class="sec active ar-sec">
+    <div class="ar-fullscreen">
+      <video id="ar-video" class="ar-video-bg" autoplay muted playsinline></video>
+      <canvas id="ar-canvas" class="ar-canvas"></canvas>
+      <div class="ar-ui">
+        <div class="ar-status">
+          <div class="ar-status-pill">
+            <div class="ar-dot loading" id="ar-status-dot"></div>
+            <span id="ar-status-text">Initialisingâ€¦</span>
+          </div>
+        </div>
+        <div class="ar-guide" id="ar-guide">
+          <div class="ar-guide-frame"><span style="font-size:10px;color:rgba(201,168,76,0.85);letter-spacing:0.1em">WRIST</span></div>
+          <p class="ar-guide-label">Point camera at your wrist</p>
+        </div>
+        <div class="ar-bottom">
+          <div class="ar-ctrl-row">
+            ${arStream
+              ? `<button class="ar-btn ar-btn-off" onclick="stopArCamera()">Stop Camera</button>`
+              : `<button class="ar-btn ar-btn-on" onclick="startArCamera()">Activate Camera</button>`
+            }
+            <button class="ar-btn ar-btn-back" onclick="go('config')">â† Back</button>
+          </div>
+          <p class="ar-selector-lbl">Dial</p>
+          <div class="ar-scroll">
+            ${DIAL_DATA.map(d=>`<div class="ar-thumb${d.id===cfg.dial?' on':''}" onclick="pickDial('${d.id}')" title="${d.name}"><img src="${DIAL_IMGS[d.name]}" alt="${d.name}"></div>`).join('')}
+          </div>
+          <p class="ar-selector-lbl" style="margin-top:10px">Case</p>
+          <div class="ar-scroll">
+            ${CASE_DATA.map(c=>`<div class="ar-thumb ar-thumb-case${c.id===cfg.case?' on':''}" onclick="pickCase('${c.id}')" title="${c.name}"><img src="${CASE_IMGS[c.name]}" alt="${c.name}"></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function checkoutPage() {
+  if(lastOrderId) return `<div class="sec active checkout"><div class="checkout-inner"><div class="form-card" style="max-width:480px;margin:0 auto"><div class="order-success"><div class="check">âœ“</div><h3>Order Placed</h3><p>Your MomÃ©nte build is confirmed and will be assembled to order.</p><p class="order-id-badge">Order ${lastOrderId.slice(0,8).toUpperCase()}</p><div style="margin-top:24px;display:flex;gap:10px;justify-content:center"><button class="btn-p" onclick="lastOrderId=null;go('account')">View Orders</button><button class="btn-s" onclick="lastOrderId=null;go('config')">Build Another</button></div></div></div></div></div>`;
+  const sub=cartItems.reduce((s,i)=>s+i.total_price*i.quantity,0);
+  return `<div class="sec active checkout"><div class="checkout-inner">
+    <div class="config-hdr" style="margin-bottom:28px"><p class="eyebrow">Checkout</p><h2 class="sec-h2">Complete Your Order</h2></div>
+    <div class="checkout-grid">
+      <form onsubmit="handleCheckout(event)">
+        <div class="form-card" style="margin-bottom:16px">
+          <h3>Shipping Details</h3>
+          <div class="field"><label>Full Name</label><input id="sh-name" required placeholder="Ahmed Hassan"></div>
+          <div class="field"><label>Email</label><input id="sh-email" type="email" required placeholder="ahmed@example.com"></div>
+          <div class="field"><label>Address</label><input id="sh-line1" required placeholder="123 Cairo Street"></div>
+          <div class="form-row">
+            <div class="field"><label>City</label><input id="sh-city" required placeholder="Cairo"></div>
+            <div class="field"><label>Postcode</label><input id="sh-postcode" placeholder="12345"></div>
+          </div>
+          <div class="field"><label>Country</label><input id="sh-country" required placeholder="Egypt"></div>
+          <div class="field"><label>Notes</label><input id="sh-notes" placeholder="Any special requestsâ€¦"></div>
+        </div>
+        <button id="checkout-btn" class="btn-full btn-dark" type="submit" ${cartItems.length===0?'disabled':''}>${cartItems.length===0?'Cart is empty':`Place Order — ${fmtEgp(sub)}`}</button>
+      </form>
+      <div><div class="order-summary">
+        <h3>Order Summary</h3>
+        ${cartItems.length===0?`<div class="empty-state">Your cart is empty</div>`:cartItems.map(i=>`<div class="summary-item"><div><div class="item-name">${i.config_name||'Custom Build'}</div><div class="item-sub">${i.dial_name} · ${i.case_name}</div><div class="item-sub">${i.hands} · ${i.strap} · ${i.size}</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><span style="font-weight:500">${fmtEgp(i.total_price*i.quantity)}</span><button class="btn-sm btn-sm-red" style="border:1.5px solid #FECACA" onclick="removeCartItem('${i.id}')">Remove</button></div></div>`).join('')}
+        ${cartItems.length>0?`<div class="summary-total"><span>Total</span><span>${fmtEgp(sub)}</span></div>`:''}
+      </div></div>
+    </div>
+  </div></div>`;
+}
+
+function accountPage() {
+  if(!currentUser) return `<div class="sec active account" style="padding:52px 28px"><div style="text-align:center;max-width:400px;margin:0 auto"><p class="eyebrow">My Account</p><h2 class="sec-h2">Sign in to continue</h2><p style="font-size:13px;color:var(--mid);margin-bottom:24px">Create an account to save configurations and track your orders.</p><button class="btn-p" onclick="showAuthModal()">Sign In / Register</button></div></div>`;
+  const panels = {
+    configs: `<div class="account-panel"><h3>Saved Configurations</h3>${savedConfigs.length===0?`<div class="empty-state">No saved configurations yet.<br><button class="btn-p" style="margin-top:12px" onclick="go('config')">Build Your First Watch</button></div>`:savedConfigs.map(c=>`<div class="config-item"><div><div class="item-name">${c.name||'Custom Build'}</div><div class="item-sub">${c.dial_name} · ${c.case_name} · ${typeof c.total_price==='number'?fmtEgp(c.total_price):c.total_price}</div><div class="item-sub">${new Date(c.created_at).toLocaleDateString()}</div></div><div class="item-actions"><button class="btn-sm btn-sm-dark" onclick='handleLoadConfig(${JSON.stringify(c)})'>Load</button><button class="btn-sm btn-sm-outline" style="border:1.5px solid var(--border-md)" onclick="handleDeleteConfig('${c.id}')">Delete</button></div></div>`).join('')}</div>`,
+    orders: `<div class="account-panel"><h3>Order History</h3>${orderHistory.length===0?`<div class="empty-state">No orders yet.</div>`:orderHistory.map(o=>`<div class="order-item"><div><div class="item-name">Order ${o.id.slice(0,8).toUpperCase()}</div><div class="item-sub">${new Date(o.created_at).toLocaleDateString()} · ${typeof o.total_price==='number'?fmtEgp(o.total_price):o.total_price}</div></div>${statusBadge(o.status)}</div>`).join('')}</div>`,
+    profile: `<div class="account-panel"><h3>Profile</h3><div class="brows" style="margin-bottom:20px"><div class="brow"><span class="k">Name</span><span class="v">${currentUser.name}</span></div><div class="brow"><span class="k">Email</span><span class="v">${currentUser.email}</span></div></div><button class="btn-full btn-outline" style="border:1.5px solid var(--border-md)" onclick="handleLogout()">Sign Out</button></div>`,
+  };
+  return `<div class="sec active account"><div class="account-inner"><div class="config-hdr" style="margin-bottom:28px"><p class="eyebrow">My Account</p><h2 class="sec-h2">Welcome, ${currentUser.name.split(' ')[0]}</h2></div><div class="account-grid"><div class="account-nav"><button class="account-nav-item${accountTab==='configs'?' on':''}" onclick="accountTab='configs';render()">Saved Builds</button><button class="account-nav-item${accountTab==='orders'?' on':''}" onclick="accountTab='orders';render()">Orders</button><button class="account-nav-item${accountTab==='profile'?' on':''}" onclick="accountTab='profile';render()">Profile</button></div>${panels[accountTab]}</div></div></div>`;
+}
+
+function footerPage() {
+  return `<div class="sec active footer"><div class="footer-inner"><div class="footer-top"><div class="fbrand"><img class="fbrand-logo" src="${LOGO_SRC}" alt="Momente"><p>A full-stack Seiko mod configurator with MediaPipe AR, JWT auth, SQLite backend, and admin dashboard. Final-year university project.</p></div><div class="fcol"><h4>Navigate</h4><ul><li><button onclick="go('hero')">Home</button></li><li><button onclick="go('about')">About</button></li><li><button onclick="go('config')">Configurator</button></li><li><button onclick="go('ar')">AR Try-On</button></li></ul></div><div class="fcol"><h4>Account</h4><ul><li><button onclick="go('account')">My Builds</button></li><li><button onclick="go('checkout')">Cart</button></li><li><button onclick="currentUser?handleLogout():showAuthModal()">${currentUser?'Sign Out':'Sign In'}</button></li><li><a href="admin.html" target="_blank" style="font-size:12px;color:rgba(250,248,244,0.5);text-decoration:none">Admin Dashboard</a></li></ul></div></div><div class="footer-bot"><p class="disclaim">MomÃ©nte â€” university final-year project. Not affiliated with Seiko Watch Corporation.</p><p style="font-size:11px;color:rgba(250,248,244,0.28)">Â© 2025 MomÃ©nte</p></div></div></div>`;
+}
+
+function authModalHTML() {
+  if(!authModal) return '';
+  return `<div class="modal-backdrop" onclick="if(event.target===this)hideAuthModal()"><div class="modal"><h2>${authTab==='login'?'Welcome back':'Create account'}</h2><p class="modal-sub">${authTab==='login'?'Sign in to save builds and track orders.':'Join MomÃ©nte to save your builds.'}</p><div class="modal-tabs"><button class="modal-tab${authTab==='login'?' on':''}" onclick="authTab='login';render()">Sign In</button><button class="modal-tab${authTab==='register'?' on':''}" onclick="authTab='register';render()">Register</button></div><div id="auth-error" class="modal-error" style="display:none"></div>${authTab==='login'?`<form onsubmit="handleLogin(event)"><div class="field"><label>Email</label><input id="login-email" type="email" required autocomplete="email"></div><div class="field"><label>Password</label><input id="login-pass" type="password" required autocomplete="current-password"></div><button class="btn-full btn-dark" type="submit">Sign In</button></form>`:`<form onsubmit="handleRegister(event)"><div class="field"><label>Name</label><input id="reg-name" required></div><div class="field"><label>Email</label><input id="reg-email" type="email" required></div><div class="field"><label>Password (min 8)</label><input id="reg-pass" type="password" required minlength="8"></div><button class="btn-full btn-dark" type="submit">Create Account</button></form>`}<button style="position:absolute;top:16px;right:16px;background:none;border:none;cursor:pointer;font-size:20px;color:var(--muted)" onclick="hideAuthModal()">Ã—</button></div></div>`;
+}
+
+// â•â•â• MAIN RENDER â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+const PAGES = {hero:heroPage,about:aboutPage,config:configPage,ar:arPage,checkout:checkoutPage,account:accountPage,footer:footerPage};
+
+function render() {
+  const navP=[{id:'hero',lbl:'Home'},{id:'about',lbl:'About'},{id:'config',lbl:'Configure'},{id:'ar',lbl:'Try AR'}];
+  document.getElementById('app').innerHTML = `
+    <nav class="nav">
+      <img src="${LOGO_SRC}" class="logo-img" alt="Momente" onclick="go('hero')">
+      <div class="nav-links">
+        ${navP.map(p=>`<button class="nl${p.id==='config'?' nl-cta':''}" onclick="go('${p.id}')">${p.id==='config'?'Build Now':p.lbl}</button>`).join('')}
+        <button class="cart-btn" onclick="go('checkout')">Cart<span class="cart-badge${cartCount>0?' show':''}">${cartCount}</span></button>
+        ${currentUser?`<button class="nl" onclick="go('account')">${currentUser.name.split(' ')[0]}</button>`:`<button class="nl" onclick="showAuthModal()">Sign In</button>`}
+      </div>
+    </nav>
+    ${(PAGES[page]||heroPage)()}
+    ${authModalHTML()}`;
+  // Reattach AR canvas after render
+  if(page==='ar') {
+    setTimeout(()=>{resizeArCanvas();},50);
+    if(arStream) {
+      const v=document.getElementById('ar-video');
+      if(v){v.srcObject=arStream;v.play();}
+    }
+  }
+}
+
+// â•â•â• INIT â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+preRenderWatchFace();
+render();
+loadUserData();
+setInterval(()=>{if(page==='hero'||page==='config')render();},1000);
+window.addEventListener('resize',()=>{if(page==='ar')resizeArCanvas();});
+</script>
+</body>
+</html>
